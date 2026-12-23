@@ -47,3 +47,8 @@ for f in a.md b.md; do printf '%s CR=%s\n' "$f" "$(tr -cd '\r' < "$f" | wc -c)";
 ## 注意
 
 `grep -c` の 0 件は exit 1 になるため、`&&` の後ろが走らない。逆にコマンド置換の中では exit 0 で全部の行の数が出るので、失敗に気づきにくい。同じ MSYS2 の grep の黙った 0 件は `grep_astral-plane-emoji_windows.md` にもある。
+
+## 観測
+
+- 2026-12-23 pj_ms_voc：`printf "%s: CRLF=%s\n" "$f" "$(grep -c $'\r$' "$f")"` のループで、LF のファイルを全部「全部の行が CRLF」と数えた。`sed -i` で1行を直したファイルだけを置換の外で数えると 0 だったので、「sed で LF になった」と思い込み、Python で「CRLF に戻して」逆に CRLF を持ち込んだ。差分を作るときに Python のバイト数え（`read_bytes().count(b"\r\n")`）で気づいて戻した。書き換える前の確かめも、回避策1かバイト数えで行う
+  - Git Bash の `sed -i` が CRLF のファイルを LF にして書くのは本当（`printf 'a\r\nb\r\n'` に `sed -i 's/a/x/'` で `x\nb\n`。2026-12-23 に確認）。そのため「sed のせい」と取り違えやすい
