@@ -644,3 +644,8 @@ CLAUDE.md および ~/.claude 配下の設定変更ログ。
 - [x] link_claude.sh: muse/を~/.claudeへ張らないよう除外。GLOBAL_VISIONの表にmuse/の行
 - [x] 確認: link_claude.shは仮のHOMEで、変更前は`muse`のリンクを作り（13個）、変更後は作らない（12個。2回目は12個とも既にある）。link_muse.shは仮の場所で、初回・2回目（何もしない）・実ファイルの退避。pj_runmuseのテスト（Claude Code 2.1.355を偽のAPIにつなぐ）で、~/.museのCLAUDE.mdと取り込んだ~/.claude/CLAUDE.mdが1回ずつ読まれ、4つのskillが説明付きで一覧に載る（一覧の上限は、pj_runmuseの設定の`skillListingBudgetFraction`=0.04）
 - 発端: pj_runmuse（Muse Glimmerをllama.cppで動かし、Claude Codeをつなぐ`muse`コマンド）で、museの設定フォルダを~/.museに分けたいとユーザーが指定（2026-12-23「「C:\git_clone\dot_claude」をベースにしたいですが、サブエージェントは使えない想定だったり、細かい違いが想定されます」「pj-management、pfd、slide-writing、mermaid-to-svg、は使うので入れてほしいです」）。ブランチ名は、ユーザーの「ブランチはmuseに絞らずlocal_llmとかにする？」からlocal-llm
+
+## Phase: 0.2.90.traps: Claude Codeの中からllama-server向けのclaudeを起動すると、思考の深さmaxを引き継いで400になる罠を追加 (2026-12-23) — 層1（issueなし）
+- [x] traps/llama-server_reasoning-effort-max-from-claude-code.mdを新設: Claude CodeのBashツールから、llama-serverに向けたclaudeを`-p`で起動したら、`400 reasoning_effort "max" is not supported by the chat template`ですぐに止まった。親のセッションの`CLAUDE_CODE_EFFORT_LEVEL=max`を引き継いでいた。`--effort high`を付けてもmaxのままで、前に`CLAUDE_CODE_EFFORT_LEVEL=high`を付けるとhighになった（送る値は偽のAPIで比べた）
+- 置き場所: 層1はその場でpushする決まりだが、手元はfeat/39（未merge）の途中で、別のブランチに入れるとこのファイルが#39とぶつかるため、feat/39に入れて#39と一緒にpushする
+- 発端: ローカルモデルで動かすClaude Code（muse）に、画像を`-p`で聞くコマンドをClaude Codeから流したとき（2026-12-23）
