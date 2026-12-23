@@ -64,6 +64,7 @@ Claudeとの協働環境を、セッションをまたいで一貫性のある�
 | GLOBAL_PROGRESS.md | 設定変更ログ |
 | GLOBAL_DECISIONS.md | 設定・運用の判断根拠ログ |
 | link_claude.sh | dot_claude→~/.claude のsymlink設置＋壊れたリンクの掃除（冪等） |
+| muse/ | ローカルモデルで動かすClaude Code（muse）の指示書と、使うskillの選択。~/.claudeへは張らず、muse/link_muse.shが~/.museへ張る。設計はmuse/GLOBAL_VISION.md |
 
 ### フック設計方針
 - [philosophy] フックの責務は「機械的な記録と配置」のみ。判断はClaude、更新指示はCLAUDE.md

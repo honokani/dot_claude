@@ -638,3 +638,9 @@ CLAUDE.md および ~/.claude 配下の設定変更ログ。
 ## Phase: 0.2.88.traps: grepでCRを数える罠に、12/23の観測を足した (2026-12-23) — 層1（issueなし）
 - [x] traps/grep_cr-count-wrong_windows.mdに「観測」の節を足した：コマンド置換の中の`grep -c $'\r$'`でLFのファイルを全部CRLFと数え、それを信じてLFのファイルに逆にCRLFを持ち込んだ。Git Bashの`sed -i`がCRLFのファイルをLFにして書くことも、2行のファイルで確かめて書いた（「sedのせい」と取り違えやすいため）
 - 発端: pj_ms_vocで、コードの日時の1行を`sed -i`で直したあとの改行の確かめ（2026-12-23）
+
+## Phase: 0.2.89.muse: ローカルモデルで動かすClaude Code（muse）用の指示書とskillsをmuse/に置く (2026-12-23) — 層2（issue #39）
+- [x] muse/を新設: CLAUDE.md（`@~/.claude/CLAUDE.md`で共通契約を取り込み、museで成り立たない節を「museでの違い」に元の節の名前で足す。委譲・環境・pj管理・~/.claudeの変更）、GLOBAL_VISION.md（~/.museの設計と置き場所）、skills/（pj-management・pfd・slide-writing・mermaid-to-svgへの相対リンク）、link_muse.sh（~/.museへリンク。冪等。既にあるものは消さず_bkへ退避）
+- [x] link_claude.sh: muse/を~/.claudeへ張らないよう除外。GLOBAL_VISIONの表にmuse/の行
+- [x] 確認: link_claude.shは仮のHOMEで、変更前は`muse`のリンクを作り（13個）、変更後は作らない（12個。2回目は12個とも既にある）。link_muse.shは仮の場所で、初回・2回目（何もしない）・実ファイルの退避。pj_runmuseのテスト（Claude Code 2.1.355を偽のAPIにつなぐ）で、~/.museのCLAUDE.mdと取り込んだ~/.claude/CLAUDE.mdが1回ずつ読まれ、4つのskillが説明付きで一覧に載る（一覧の上限は、pj_runmuseの設定の`skillListingBudgetFraction`=0.04）
+- 発端: pj_runmuse（Muse Glimmerをllama.cppで動かし、Claude Codeをつなぐ`muse`コマンド）で、museの設定フォルダを~/.museに分けたいとユーザーが指定（2026-12-23「「C:\git_clone\dot_claude」をベースにしたいですが、サブエージェントは使えない想定だったり、細かい違いが想定されます」「pj-management、pfd、slide-writing、mermaid-to-svg、は使うので入れてほしいです」）。ブランチ名は、ユーザーの「ブランチはmuseに絞らずlocal_llmとかにする？」からlocal-llm

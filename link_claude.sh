@@ -58,12 +58,13 @@ link_dotfile() {
 
     # dot_claude 配下のトップレベル項目を個別リンク
     # ドットファイル（.git, .gitignore, .gitattributes）は glob で自動除外
+    # muse/は~/.muse用なので~/.claudeへは張らない（~/.museへはmuse/link_muse.shが張る）
     ret=0
     for item in "$PTH_D_BASE"/*; do
         [ -e "$item" ] || continue
         name=$(basename "$item")
         case "$name" in
-            link_claude.sh|README.md|_gomi)
+            link_claude.sh|README.md|_gomi|muse)
                 continue
                 ;;
         esac
