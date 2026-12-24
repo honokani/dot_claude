@@ -649,3 +649,8 @@ CLAUDE.md および ~/.claude 配下の設定変更ログ。
 - [x] traps/llama-server_reasoning-effort-max-from-claude-code.mdを新設: Claude CodeのBashツールから、llama-serverに向けたclaudeを`-p`で起動したら、`400 reasoning_effort "max" is not supported by the chat template`ですぐに止まった。親のセッションの`CLAUDE_CODE_EFFORT_LEVEL=max`を引き継いでいた。`--effort high`を付けてもmaxのままで、前に`CLAUDE_CODE_EFFORT_LEVEL=high`を付けるとhighになった（送る値は偽のAPIで比べた）
 - 置き場所: 層1はその場でpushする決まりだが、手元はfeat/39（未merge）の途中で、別のブランチに入れるとこのファイルが#39とぶつかるため、feat/39に入れて#39と一緒にpushする
 - 発端: ローカルモデルで動かすClaude Code（muse）に、画像を`-p`で聞くコマンドをClaude Codeから流したとき（2026-12-23）
+
+## Phase: 0.2.91.traps: Playwrightで、page.unrouteのあとにroute.continue_()を呼ぶと「Route is already handled!」で落ちる罠を追加 (2026-12-24) — 層1（issueなし）
+- [x] traps/playwright_route-already-handled-unroute.mdを新設: E2Eで答えを止めておくためにrouteをためたテストで、`page.unroute`のあとに`held[0].continue_()`を呼ぶと`Route.continue_: Route is already handled!`で落ちた。止めるのを最初の1件だけにし（`route.continue_() if held else held.append(route)`）、unrouteを使わない形で通った
+- 置き場所: masterに直接（層1。fetchして手元がGitHubと同じことを確かめた）。手元のsettings.jsonの未コミットの変更とskills/.trash/は、このセッションの変更ではないので触らずに残した
+- 発端: Flaskの画面のE2E（pytest-playwright）で、まとめて頼んでいる間の表示を確かめるテストを書いたとき（2026-12-24）
