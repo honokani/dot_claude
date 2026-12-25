@@ -690,3 +690,8 @@ CLAUDE.md および ~/.claude 配下の設定変更ログ。
 - [x] traps/git_worktree-symlink-cannot-spawn-hook-gitleaks_windows.mdを新設: worktreeからcommitすると`cannot spawn .githooks/pre-commit`、hookの本体を指すと`unable to load gitleaks config`で落ちた。symlinkが、リンク先のパスを書いた文字列のファイルになっていた。hookとgitleaksに同じcommitの中の本体を指して通した（検査は飛ばしていない）
 - 置き場所: 見つけた作業（issue #41）と同じfeat/41に入れて、一緒にpushする
 - 発端: issue #41の変更を、手元の作業ツリーのブランチを切り替えずに入れるため、一時的なworktreeでcommitしたとき（2026-12-25）
+
+## Phase: 0.2.98.traps: grepでCRを数える罠に、コマンド置換の中で別のエラー文が出た観測を追加 (2026-12-25) — 層1（issueなし）
+- [x] traps/grep_cr-count-wrong_windows.mdの観測に1行: コマンド置換の中の`grep -c $'\r'`が差分の全部の行の数（129）を返し、2つ並べたコマンドは`` unexpected EOF while looking for matching `)' ``で落ちた（trapにあるエラー文と違う）。Pythonのバイト数えで0を確かめた
+- 置き場所: masterに直接（層1）。手元のdot_claudeは、settings.jsonの未コミットの変更（このセッションの変更ではない）があってpullできないため、0.2.95と同じく、origin/masterから一時的なworktreeを作って書き、そこからpushした（commitは0.2.97のtrapのとおり、hookとgitleaksに本体を指した。この環境にはgitleaksが入っておらず、hookが「gitleaks 未インストール」と出して検査を飛ばしたので、個人の情報は差分とcommitの文のgrepで0件を確かめた）。手元の作業ツリー（settings.json・skills/.trash/）には触っていない
+- 発端: Flaskの画面の作業で、コミットの改行コードを確かめたとき（2026-12-25）

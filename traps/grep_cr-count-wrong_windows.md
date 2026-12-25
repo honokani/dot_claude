@@ -52,3 +52,4 @@ for f in a.md b.md; do printf '%s CR=%s\n' "$f" "$(tr -cd '\r' < "$f" | wc -c)";
 
 - 2026-12-23 pj_ms_voc：`printf "%s: CRLF=%s\n" "$f" "$(grep -c $'\r$' "$f")"` のループで、LF のファイルを全部「全部の行が CRLF」と数えた。`sed -i` で1行を直したファイルだけを置換の外で数えると 0 だったので、「sed で LF になった」と思い込み、Python で「CRLF に戻して」逆に CRLF を持ち込んだ。差分を作るときに Python のバイト数え（`read_bytes().count(b"\r\n")`）で気づいて戻した。書き換える前の確かめも、回避策1かバイト数えで行う
   - Git Bash の `sed -i` が CRLF のファイルを LF にして書くのは本当（`printf 'a\r\nb\r\n'` に `sed -i 's/a/x/'` で `x\nb\n`。2026-12-23 に確認）。そのため「sed のせい」と取り違えやすい
+- 2026-12-25 pj_enhance_pictag：コミットの確かめで `echo "CR: $(git show HEAD --format= -- . | grep -c $'\r')"` が 129（差分の全部の行の数。`wc -l` で同じ）を返した。続けて `for` の中に `echo "…$(git cat-file -p HEAD:$f | grep -c $'\r')…"` を2つ並べたコマンドは、`` unexpected EOF while looking for matching `)' `` で何も走らなかった。Python で blob を `count(b'\r')` して 0 を確かめた（`ls-files --eol` も i/lf）
