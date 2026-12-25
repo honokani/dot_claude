@@ -695,3 +695,9 @@ CLAUDE.md および ~/.claude 配下の設定変更ログ。
 - [x] traps/grep_cr-count-wrong_windows.mdの観測に1行: コマンド置換の中の`grep -c $'\r'`が差分の全部の行の数（129）を返し、2つ並べたコマンドは`` unexpected EOF while looking for matching `)' ``で落ちた（trapにあるエラー文と違う）。Pythonのバイト数えで0を確かめた
 - 置き場所: masterに直接（層1）。手元のdot_claudeは、settings.jsonの未コミットの変更（このセッションの変更ではない）があってpullできないため、0.2.95と同じく、origin/masterから一時的なworktreeを作って書き、そこからpushした（commitは0.2.97のtrapのとおり、hookとgitleaksに本体を指した。この環境にはgitleaksが入っておらず、hookが「gitleaks 未インストール」と出して検査を飛ばしたので、個人の情報は差分とcommitの文のgrepで0件を確かめた）。手元の作業ツリー（settings.json・skills/.trash/）には触っていない
 - 発端: Flaskの画面の作業で、コミットの改行コードを確かめたとき（2026-12-25）
+
+## Phase: 0.2.99.traps: Playwrightのhas_textの部分一致と、CRLFの作業ツリーで複数行の文字列が見つからない罠を新設 (2026-12-25) — 層1（issueなし）
+- [x] traps/playwright_has-text-substring-match.mdを新設: `has_text="closed eyes"`が`half closed eyes`にも合い、`to_have_count(0)`が`Actual value: 1`で落ちた。正規表現で前後を止めて通した
+- [x] traps/python_multiline-match-crlf-worktree_windows.mdを新設: CRLFの作業ツリーのファイルをバイトで読み、`\n`を含む複数行の文字列を探すと0件だった。読んだ中身の改行に合わせて通した
+- 置き場所: masterに直接（層1）。0.2.98と同じく、手元のdot_claudeはsettings.jsonの未コミットの変更（このセッションの変更ではない）があってpullできないため、origin/masterから一時的なworktreeを作って書き、そこからpushした。手元の作業ツリー（settings.json・skills/.trash/）には触っていない
+- 発端: Flaskの画面の作業（kindの一覧を前後の決まりより先にする）で、E2Eと変異テストを書いたとき（2026-12-25）
