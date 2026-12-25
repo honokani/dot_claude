@@ -2,8 +2,8 @@
 
 dot_claude 自動管理の各処理を PFD 精神に基づき mermaid で記述する。
 
-PFDの記法・思想（タスク＝楕円、オブジェクト＝長方形、交互連鎖、具体性の基準、色パレット等）は
-[`skills/pfd/SKILL.md`](../../skills/pfd/SKILL.md) 参照。
+PFDの思想（タスク＝楕円、オブジェクト＝長方形、交互連鎖、具体性の基準）は[`skills/pfd/SKILL.md`](../../skills/pfd/SKILL.md)、
+色とmermaidの書き方は[`skills/pfd/by_hand.md`](../../skills/pfd/by_hand.md) 参照。
 
 ## SessionStart 同期フロー
 

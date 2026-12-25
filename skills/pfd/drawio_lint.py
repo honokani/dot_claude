@@ -284,6 +284,8 @@ def auto_fix(path: str, issues: list[dict], objects: dict[str, Rect], shift_step
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else "pipeline_flow.drawio"
+    if not path.endswith(".drawio"):  # 最後に消す「_fixed」の名前が元のファイルと同じになり、元を消してしまう
+        sys.exit(f"拡張子が.drawioのファイルだけを扱う: {path}")
 
     print(f"解析中: {path}")
     objects, edges, edge_styles, groups = parse_drawio(path)
