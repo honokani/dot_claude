@@ -654,3 +654,8 @@ CLAUDE.md および ~/.claude 配下の設定変更ログ。
 - [x] traps/playwright_route-already-handled-unroute.mdを新設: E2Eで答えを止めておくためにrouteをためたテストで、`page.unroute`のあとに`held[0].continue_()`を呼ぶと`Route.continue_: Route is already handled!`で落ちた。止めるのを最初の1件だけにし（`route.continue_() if held else held.append(route)`）、unrouteを使わない形で通った
 - 置き場所: masterに直接（層1。fetchして手元がGitHubと同じことを確かめた）。手元のsettings.jsonの未コミットの変更とskills/.trash/は、このセッションの変更ではないので触らずに残した
 - 発端: Flaskの画面のE2E（pytest-playwright）で、まとめて頼んでいる間の表示を確かめるテストを書いたとき（2026-12-24）
+
+## Phase: 0.2.92.settings: モデルの指定をclaude-opus-5-6にした (2026-12-25) — 層1（issueなし）
+- [x] settings.jsonの`"model"`を`"opus"`から`"claude-opus-5-6"`にした。差分はこの1行だけ
+- 置き場所: masterに直接。手元のsettings.jsonが未コミットのままで、SessionStartのpullが止まっていた（「未コミット変更あり、pull skip」）。コミットしてから`git pull --rebase`でGitHubの新しいコミットを取り込み、pushした。skills/.trash/はこのセッションの変更ではないので触らずに残した
+- 発端: pj_agricultureのセッションで、SessionStartのフックの表示を伝えたところ、ユーザーから「モデル指定だけだし実施してください」（2026-12-25）
