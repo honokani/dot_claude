@@ -701,3 +701,9 @@ CLAUDE.md および ~/.claude 配下の設定変更ログ。
 - [x] traps/python_multiline-match-crlf-worktree_windows.mdを新設: CRLFの作業ツリーのファイルをバイトで読み、`\n`を含む複数行の文字列を探すと0件だった。読んだ中身の改行に合わせて通した
 - 置き場所: masterに直接（層1）。0.2.98と同じく、手元のdot_claudeはsettings.jsonの未コミットの変更（このセッションの変更ではない）があってpullできないため、origin/masterから一時的なworktreeを作って書き、そこからpushした。手元の作業ツリー（settings.json・skills/.trash/）には触っていない
 - 発端: Flaskの画面の作業（kindの一覧を前後の決まりより先にする）で、E2Eと変異テストを書いたとき（2026-12-25）
+
+## Phase: 0.2.100.traps: grepでCRを数える罠に、コマンド置換の中では-Uも効かない観測を追加 (2026-12-26) — 層1（issueなし）
+- [x] traps/grep_cr-count-wrong_windows.mdの観測に1件足し、回避策2に「コマンド置換の外で」と、置換の中なら`rg -c '\r'`を書き足した: コミットの中身のCRを`$(… | grep -q $'\r' …)`のループで数え、LFだけの17ファイルを全部「CRあり」と数えた。LFだけの1行のファイルで、置換の外の`grep -c -U $'\r'`は0、置換の中は1。`tr -cd '\r' | wc -c`で数え直して0
+- 置き場所: masterに直接（層1）。0.2.98・0.2.99と同じく、手元のdot_claudeはsettings.jsonの未コミットの変更（このセッションの変更ではない）があってpullできないので、origin/masterからの一時worktreeでコミットしてpushした
+- 発端: Flaskの画面の作業（コードの名前からqwenを外す）で、コミットの中身のCRを確かめたとき（2026-12-26）
+- 気づき: このtrapの観測は4回目（2026-11-02・12-23・12-25・12-26）で、12-25と12-26は同じセッション。CLAUDE.mdの無条件ルールへの昇格は、MAINTENANCE.mdの層2（CLAUDE.mdの意味変更。issueを立ててから）なので、今回はしていない
