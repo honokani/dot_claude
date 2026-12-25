@@ -675,3 +675,9 @@ CLAUDE.md および ~/.claude 配下の設定変更ログ。
 - [x] traps/puppeteer_screenshot-hangs-parallel-tabs.mdを新設: 1つのブラウザで複数のページを`Promise.all`で同時に画像にすると、`page.screenshot`と`page.close`が返ってこなくなる。1ページずつ順にして直った
 - 置き場所: 見つけた道具（skills/pfd/drawio_check.cjs）と同じfeat/40に入れて、一緒にpushする
 - 発端: pfdスキルの検査が、たまに60秒待っても終わらなかった。段階の記録を付けて、止まる場所を確かめた（2026-12-25）
+
+## Phase: 0.2.95.traps: Playwrightで入れていないブラウザを起動して落ちる罠と、CDPにIMEの変換を確定する命令が無い罠を追加 (2026-12-25) — 層1（issueなし）
+- [x] traps/playwright_launch-executable-doesnt-exist-headless-shell.mdを新設: 試しのスクリプトで`p.chromium.launch()`が`Executable doesn't exist at …chrome-headless-shell.exe`で落ちた。pjのE2Eのconftestと同じく`channel="chrome"`（入っているChrome）にして通った
+- [x] traps/cdp_input-imecommitcomposition-wasnt-found.mdを新設: IMEの変換を真似るCDPで、`Input.imeCommitComposition`が`wasn't found`で落ちた。確定を`Input.insertText`にして通った
+- 置き場所: masterに直接（層1）。手元のdot_claudeは、settings.jsonの未コミットの変更（このセッションの変更ではない）があってpullできないため、origin/masterから一時的なworktreeを作って書き、そこからpushした。手元の作業ツリー（settings.json・skills/.trash/）には触っていない。手元はGitHubより遅れたまま
+- 発端: Flaskの画面の作業で、IMEの切り替えを試すページが動くかを、自動テストのブラウザで確かめたとき（2026-12-25）
